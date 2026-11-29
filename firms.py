@@ -14,10 +14,9 @@ OUTPUT_DIR = Path("C:/Users/richard/de_labs/python/firms-py")
 
 def fetch_csv(url):
     """Download the CSV and return it as text."""
-    # TODO 1: call requests.get(url, timeout=30) and store the result in a variable called response
-    # TODO 2: call response.raise_for_status() - raises an error on 404/500 instead of carrying on silently
-    # TODO 3: return the response's text (the attribute is .text)
-    pass  # delete this line once you've written the code above
+    response = requests.get(url, timeout=30)
+    response.raise_for_status()
+    return response.text
 
 
 def csv_to_records(csv_text):
