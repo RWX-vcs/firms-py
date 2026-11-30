@@ -19,12 +19,11 @@ def fetch_csv(url):
     response.raise_for_status()
     return response.text
 
-def save_csv(csv_text, output_dir):
-    """"write RAW CSV file to timestamped file and return path."""
+def save_csv(csv_text, output_dir, timestamp):
+    """write RAW CSV file to timestamped file and return path."""
     output_dir.mkdir(exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    path = output_dir / f"firms_{timestamp}.csv"      # pathlib uses / to join paths
-    with open(path, "w") as f:
+    path = output_dir / f"firms_{timestamp}.csv"     # uses the value passed in
+    with open(path, "w", encoding="utf-8") as f:
         f.write(csv_text)
     return path
 
@@ -36,10 +35,9 @@ def csv_to_records(csv_text):
     return list(reader)
     
 
-def save_json(records, output_dir):
+def save_json(records, output_dir, timestamp):
     """Write records to a timestamped JSON file and return its path."""
     output_dir.mkdir(exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     path = output_dir / f"firms_{timestamp}.json"      # pathlib uses / to join paths
     with open(path, "w", encoding="utf-8") as f:
         json.dump(records, f, indent=2)
@@ -47,10 +45,11 @@ def save_json(records, output_dir):
    
 
 def main():
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")    # generated once
     csv_text = fetch_csv(FIRMS_URL)
-    path = save_csv(csv_text, RAW_DIR)
+    path = save_csv(csv_text, RAW_DIR, timestamp)
     records = csv_to_records(csv_text)
-    path = save_json(records, OUTPUT_DIR)
+    path = save_json(records, OUTPUT_DIR, timestamp)
     print(f"Saved {len(records)} records to {path}")
 
 
