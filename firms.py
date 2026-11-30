@@ -9,7 +9,7 @@ from pathlib import Path
 import requests                 # third-party: install with  pip install requests
 
 FIRMS_URL = "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Europe_24h.csv"
-OUTPUT_DIR = Path("C:\Users\richard\de_labs\python\firms-py")
+OUTPUT_DIR = Path("C:/Users/richard/de_labs/python/firms-py")
 
 
 def fetch_csv(url):

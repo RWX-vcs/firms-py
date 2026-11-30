@@ -1,0 +1,32 @@
+[
+  {
+    "latitude": "37.44429",
+    "longitude": "15.03217",
+    "brightness": "307.94",
+    "scan": "1.46",
+    "track": "1.19",
+    "acq_date": "2026-11-29",
+    "acq_time": "0257",
+    "satellite": "A",
+    "confidence": "73",
+    "version": "6.1NRT",
+    "bright_t31": "278.36",
+    "frp": "21.17",
+    "daynight": "N"
+  },
+  {
+    "latitude": "52.64164",
+    "longitude": "18.72236",
+    "brightness": "303.55",
+    "scan": "1.09",
+    "track": "1.04",
+    "acq_date": "2026-11-29",
+    "acq_time": "0809",
+    "satellite": "T",
+    "confidence": "56",
+    "version": "6.1NRT",
+    "bright_t31": "267.32",
+    "frp": "13.08",
+    "daynight": "D"
+  }
+]
