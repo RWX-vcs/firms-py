@@ -9,7 +9,7 @@ from pathlib import Path
 import requests                 # third-party: install with  pip install requests
 
 FIRMS_URL = "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Europe_24h.csv"
-OUTPUT_DIR = Path("C:/Users/richard/de_labs/python/firms-py")
+OUTPUT_DIR = Path("C:\Users\richard\de_labs\python\firms-py")
 
 
 def fetch_csv(url):
@@ -23,20 +23,19 @@ def csv_to_records(csv_text):
     """Turn CSV text into a list of dicts, one dict per row."""
     reader = csv.DictReader(io.StringIO(csv_text))
     # DictReader yields each row as a dict: {"latitude": "51.2", "longitude": "-1.3", ...}
-    # TODO 4: turn reader into a list and return it (one built-in function call)
-    pass  # delete this line once you've written the code above
-
+    #row = list(csv.DictReader(io.StringIO(response.text)))
+    return list(reader)
+    
 
 def save_json(records, output_dir):
     """Write records to a timestamped JSON file and return its path."""
     output_dir.mkdir(exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     path = output_dir / f"firms_{timestamp}.json"      # pathlib uses / to join paths
-    # TODO 5: open path for writing:   with open(path, "w") as f:
-    # TODO 6: inside the with block:    json.dump(records, f, indent=2)
-    # TODO 7: return path (after the with block, back at this indentation level)
-    pass  # delete this line once you've written the code above
-
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(records, f, indent=2)
+    return path
+   
 
 def main():
     csv_text = fetch_csv(FIRMS_URL)
