@@ -9,7 +9,8 @@ from pathlib import Path
 import requests                 # third-party: install with  pip install requests
 
 FIRMS_URL = "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Europe_24h.csv"
-OUTPUT_DIR = Path("C:/Users/richard/de_labs/python/firms-py")
+OUTPUT_DIR = Path("output")
+RAW_DIR = Path("raw")
 
 
 def fetch_csv(url):
@@ -18,12 +19,20 @@ def fetch_csv(url):
     response.raise_for_status()
     return response.text
 
+def save_csv(csv_text, output_dir):
+    """"write RAW CSV file to timestamped file and return path."""
+    output_dir.mkdir(exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    path = output_dir / f"firms_{timestamp}.csv"      # pathlib uses / to join paths
+    with open(path, "w") as f:
+        f.write(csv_text)
+    return path
+
 
 def csv_to_records(csv_text):
     """Turn CSV text into a list of dicts, one dict per row."""
     reader = csv.DictReader(io.StringIO(csv_text))
     # DictReader yields each row as a dict: {"latitude": "51.2", "longitude": "-1.3", ...}
-    #row = list(csv.DictReader(io.StringIO(response.text)))
     return list(reader)
     
 
@@ -39,6 +48,7 @@ def save_json(records, output_dir):
 
 def main():
     csv_text = fetch_csv(FIRMS_URL)
+    path = save_csv(csv_text, RAW_DIR)
     records = csv_to_records(csv_text)
     path = save_json(records, OUTPUT_DIR)
     print(f"Saved {len(records)} records to {path}")
