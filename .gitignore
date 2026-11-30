@@ -1,3 +1,4 @@
 .venv/
 output/
+raw/
 __pycache__/
