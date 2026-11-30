@@ -11,6 +11,7 @@ import requests                 # third-party: install with  pip install request
 FIRMS_URL = "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Europe_24h.csv"
 OUTPUT_DIR = Path("output")
 RAW_DIR = Path("raw")
+NUMERIC_FIELDS = {"latitude", "longitude", "brightness", "scan", "track", "bright_t31", "frp"}
 
 
 def fetch_csv(url):
@@ -29,10 +30,15 @@ def save_csv(csv_text, output_dir, timestamp):
 
 
 def csv_to_records(csv_text):
-    """Turn CSV text into a list of dicts, one dict per row."""
+    """Turn CSV text into a list of dicts, converting numeric fields to float."""
     reader = csv.DictReader(io.StringIO(csv_text))
-    # DictReader yields each row as a dict: {"latitude": "51.2", "longitude": "-1.3", ...}
-    return list(reader)
+    # below code converts str numeric to floats
+    records = []
+    for row in reader:                  # runs once per row
+        for field in NUMERIC_FIELDS:    # runs once per field, for each row
+            row[field] = float(row[field])     # convert one field
+        records.append(row)             # back at the outer level: once per row, after ALL its fields are converted
+    return records
     
 
 def save_json(records, output_dir, timestamp):
